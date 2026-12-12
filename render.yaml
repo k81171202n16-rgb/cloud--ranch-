@@ -1,0 +1,20 @@
+# iPhone 免費試玩版：免費方案、無持久化磁碟
+# 注意：免費服務閒置約 15 分鐘會休眠，第一次開啟約等 1 分鐘；
+# 重啟/重新部署後 JSON 玩家資料會消失。正式營運請改付費方案+磁碟或 PostgreSQL。
+services:
+  - type: web
+    name: cloud-ranch
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false
