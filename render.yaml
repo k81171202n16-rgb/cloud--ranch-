@@ -18,3 +18,5 @@ services:
         value: admin
       - key: ADMIN_PASS
         sync: false
+      - key: INVITE_CODE
+        sync: false
